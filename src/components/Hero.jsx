@@ -2,7 +2,7 @@ import React from "react";
 
 const Hero = () => {
   return (
-    <div className="max-w-screen-2xl h-[300px] mx-auto relative ">
+    <div className="max-w-screen-2xl h-[140px] mx-auto relative ">
       <img
         className="w-full h-full object-cover"
         src="https://images.unsplash.com/photo-1707406764233-96007c764e9a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzJ8fGJtdyUyMGhlYWRsaWdodHxlbnwwfHwwfHx8MA%3D%3D"

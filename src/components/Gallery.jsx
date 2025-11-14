@@ -1,119 +1,80 @@
-import React from "react";
+import axios from "axios";
+import React, { useState, useEffect } from "react";
 
 const Gallery = () => {
-  return (
-    <div>
-      <div className="max-w-screen-2xl mx-auto relative bg-gray-800 py-2">
-        <div className="flex flex-col md:flex-row gap-2">
-          <div className="flex flex-1 flex-col gap-2">
-            <div className="flex flex-1 flex-col">
-              {/* <!-- img_01 -->  */}
-              <img
-                class="object-cover h-full"
-                src="https://images.unsplash.com/photo-1665689285334-b0044b6d2dc7?crop=entropy&cs=tinysrgb&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY0NjAxMTY&ixlib=rb-4.0.3&q=80"
-                alt=""
-              />
-            </div>
-            <div class="hidden md:flex flex-1 flex-row gap-2">
-              <div class="flex flex-1 flex-col">
-                {/* <!-- img_02 -->  */}
-                <img
-                  class="object-cover h-full"
-                  src="https://images.unsplash.com/photo-1666433723497-38d1d053185b?crop=entropy&cs=tinysrgb&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY2NDEwNDU&ixlib=rb-4.0.3&q=80"
-                  alt=""
-                />
-              </div>
-              <div class="hidden md:flex flex-1 flex-col">
-                {/* <!-- img_03 -->  */}
-                <img
-                  class="object-cover h-full"
-                  src="https://images.unsplash.com/photo-1665048110211-91d0b74c421c?crop=entropy&cs=tinysrgb&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY0NjAxMTY&ixlib=rb-4.0.3&q=80"
-                  alt=""
-                />
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-1 flex-col gap-2">
-            <div class="hidden md:flex flex-1 flex-row gap-2">
-              <div class="flex flex-1 flex-col">
-                {/* <!-- img_04 --> */}
-                <img
-                  class="object-cover h-full"
-                  src="https://images.unsplash.com/photo-1666297599033-09b318f2c8b5?crop=entropy&cs=tinysrgb&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY2NDExMjk&ixlib=rb-4.0.3&q=80"
-                  alt=""
-                />
-              </div>
-              <div class="hidden md:flex flex-1 flex-col">
-                {/* <!-- img_05 --> */}
-                <img
-                  class="object-cover h-full"
-                  src="https://images.unsplash.com/photo-1664713815297-9ce06950c022?crop=entropy&cs=tinysrgb&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY2NDEzMDc&ixlib=rb-4.0.3&q=80"
-                  alt=""
-                />
-              </div>
-            </div>
-            <div class="flex flex-1 flex-col">
-              {/* <!-- img_06 --> */}
-              <img
-                class="object-cover h-full"
-                src="https://images.unsplash.com/photo-1666060519824-796d5638d809?crop=entropy&cs=tinysrgb&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY2NDExOTQ&ixlib=rb-4.0.3&q=80"
-                alt=""
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+  const [userdata, setUserData] = useState([]);
+  const [index, setIndex] = useState(1);
 
-      {/* <!-- section_2 -->  */}
-      <div class="max-w-screen-2xl mx-auto  relative bg-gray-800">
-        <div class="flex flex-col md:flex-row gap-2">
-          <div class="flex flex-1 flex-col">
-            <div class="flex flex-1 flex-col">
-              {/* <!-- img_01 -->  */}
-              <img
-                class="object-cover h-full"
-                src="https://images.unsplash.com/photo-1664764119004-999a3f80a1b8?crop=entropy&cs=tinysrgb&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY2NDEzMDc&ixlib=rb-4.0.3&q=80"
-                alt=""
-              />
-            </div>
+  // Fetch Data
+  const fetchData = async () => {
+    try {
+      const response = await axios.get(
+        `https://picsum.photos/v2/list?page=${index}&limit=30`
+      );
+      setUserData(response.data);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [index]);
+
+  let printUserData = (
+    <div className="bg-gray-800 w-full flex text-center justify-center">
+      <h3 className="w-full m-auto text-white text-2xl font-bold text-center mb-4">
+        Loading Images...
+      </h3>
+    </div>
+  );
+
+  if (userdata.length > 0) {
+    printUserData = userdata.map(function (item, index) {
+      return (
+        <a href={item.url} target="_blank" key={index}>
+          <div className="overflow-hidden rounded-lg shadow-md hover:scale-105 transition-transform duration-300 cursor-pointer text-white bg-gray-900">
+            <img
+              src={item.download_url}
+              alt={item.author}
+              className="object-cover w-full h-48"
+              loading="lazy"
+            />
+            <p className="text-gray-200 text-center py-1 text-sm">
+              {item.author}
+            </p>
           </div>
-          <div class="flex flex-1">
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                {/* <!-- img_02 --> */}
-                <img
-                  class="object-cover h-full"
-                  src="https://images.unsplash.com/photo-1666147775717-65fa1fe0c47b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY2NDMxNzc&ixlib=rb-4.0.3&q=80&w=400"
-                  alt=""
-                />
-              </div>
-              <div>
-                {/* <!-- img_03 --> */}
-                <img
-                  class="object-cover h-full"
-                  src="https://images.unsplash.com/photo-1665561741359-7af2d2fdc395?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY2NDMxNzc&ixlib=rb-4.0.3&q=80&w=400"
-                  alt=""
-                />
-              </div>
-              <div>
-                {/* <!-- img_04 --> */}
-                <img
-                  class="object-cover h-full"
-                  src="https://images.unsplash.com/photo-1665391837905-74d250172dd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY2NDMxNzc&ixlib=rb-4.0.3&q=80&w=400"
-                  alt=""
-                />
-              </div>
-              <div>
-                {/* <!-- img_05 --> */}
-                <img
-                  class="object-cover h-full"
-                  src="https://images.unsplash.com/photo-1666303349374-c4cf8bc9eaaf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NjY2NDMxNzc&ixlib=rb-4.0.3&q=80&w=400"
-                  alt=""
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+        </a>
+      );
+    });
+  }
+
+  return (
+    <div className="max-w-screen-2xl mx-auto bg-gray-800 py-4">
+      {/* Heading */}
+
+      {/* Responsive Gallery Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 p-2">
+        {printUserData}
+      </div>
+      <div className=" fixed gap-6 items-center flex left-1/2 bottom-5 -translate-x-1/2 bg-[#2D3142]  px-12 py-6 rounded  text-white   bg-opacity-60 backdrop-filter backdrop-blur-lg">
+        <button
+          onClick={() => {
+            if (index > 0) {
+              setIndex(index - 1);
+            }
+          }}
+          className="bg-gray-600 text-white px-6 py-2 cursor-pointer hover:bg-gray-950 duration-300 rounded active:scale-90"
+        >
+          Prev
+        </button>
+        <h4 className="text-white text-lg">Page- {index}</h4>
+        <button
+          onClick={() => setIndex(index + 1)}
+          className="bg-gray-600 text-white px-6 py-2 cursor-pointer hover:bg-gray-950 duration-300 rounded active:scale-90"
+        >
+          Next
+        </button>
       </div>
     </div>
   );
